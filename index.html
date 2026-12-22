@@ -1,457 +1,178 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>K' Lab — ツール・ドキュメント一覧</title>
-  <meta name="description" content="K'が公開するブラウザ完結のツール集。可視化・画像・変換ツールをサーバー不要・無料で。思考と実装で、現代を解く。">
-  <meta name="theme-color" content="#0D1B2A">
-  <!-- OGP -->
-  <meta property="og:title" content="K' Lab — ツール・ドキュメント一覧">
-  <meta property="og:description" content="ブラウザ完結のツール集。可視化・画像・変換をサーバー不要・無料で。">
-  <meta property="og:type" content="website">
-  <style>
-    :root {
-      --bg: #0D1B2A;
-      --bg-2: #0A1622;
-      --surface: #142233;
-      --surface-2: #18293c;
-      --border: #243850;
-      --border-soft: #1d2f44;
-      --blue: #5B8DEF;
-      --blue-soft: rgba(91, 141, 239, 0.14);
-      --text: #F0F4F8;
-      --muted: #7A90A8;
-      --light: #A8BCCF;
-      /* category accents */
-      --c-viz: #5B8DEF;
-      --c-img: #6FD3C7;
-      --c-conv: #B79CF0;
-      --radius: 14px;
-      --maxw: 1080px;
-      --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K' Lab — 読む、使う、遊ぶ</title>
+<!-- share:start -->
+<link rel="canonical" href="https://gor565.github.io/kp-lab/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="K' Lab">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gor565.github.io/kp-lab/">
+<meta property="og:title" content="K&#x27; Lab — 読む、使う、遊ぶ">
+<meta property="og:description" content="思考と実装で、現代を解く。本と映画のビジュアル・エッセイ、ブラウザだけで動く無料ツール、ゲームを公開しています。">
+<meta property="og:image" content="https://gor565.github.io/kp-lab/og/top.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- share:end -->
+<meta name="description" content="思考と実装で、現代を解く。本と映画のビジュアル・エッセイ、ブラウザだけで動く無料ツール、ゲームを公開しています。">
+<meta name="theme-color" content="#F3F6FA">
+<style>
+:root{--ink:#0D1B2A;--sub:#51647A;--paper:#F3F6FA;--line:#C6D1DE;--blue:#2459DB;--wood:#1B120C;--ease:cubic-bezier(.2,.7,.2,1);
+  --sans:"Helvetica Neue","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;--serif:"Hiragino Mincho ProN","Noto Serif JP","Yu Mincho",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}ul{list-style:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.in{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+header .in{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:20px;padding-bottom:20px}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.02em}
+header nav{display:flex;gap:22px;font-size:14px}header nav a{padding:8px 0}
+header nav a:hover,footer a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:5px}
+h1{font-size:clamp(30px,5.4vw,68px);line-height:1.25;font-weight:800;letter-spacing:-.02em;padding:clamp(18px,4vw,52px) 0 clamp(26px,4vw,48px);word-break:keep-all;overflow-wrap:anywhere}
 
-    html { scroll-behavior: smooth; }
+/* the three doors */
+.doors{display:flex;height:clamp(380px,58vh,600px)}
+.door{position:relative;flex:1;overflow:hidden;transition:flex .6s var(--ease)}
+.door:hover,.door:focus-visible{flex:1.45}
+.door:focus-visible{outline-offset:-6px}
+.door h2{position:absolute;z-index:2;right:clamp(16px,2.4vw,36px);top:clamp(18px,2.6vw,36px);writing-mode:vertical-rl;font-size:clamp(58px,8.4vw,122px);line-height:1;font-weight:800;letter-spacing:.02em}
+.door p{position:absolute;z-index:2;left:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,28px);font-size:15px;font-weight:600;line-height:1.6}
+.door p b{display:block;font-size:34px;line-height:1.15;font-variant-numeric:tabular-nums}
+.read{background:var(--wood);color:#FFF6E6}
+.spines{position:absolute;inset:auto 0 0 0;height:74%;display:flex;align-items:flex-end;gap:3px;padding:0 4px;transition:transform .6s var(--ease)}
+.spines i{flex:1;height:var(--h);background:linear-gradient(90deg,rgba(0,0,0,.45),transparent 30% 75%,rgba(0,0,0,.35)),var(--c);border-radius:2px 2px 0 0;opacity:.9}
+.read::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(27,18,12,.94) 4%,rgba(27,18,12,.12) 46%,rgba(27,18,12,.55)),linear-gradient(270deg,rgba(27,18,12,.82) 12%,transparent 62%)}
+.read:hover .spines{transform:translateY(-14px)}
+.use{background:#fff linear-gradient(var(--line) 1px,transparent 1px) 0 0/32px 32px;border-block:1px solid var(--line)}
+.use::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/32px 32px}
+.use svg{position:absolute;left:0;top:0;width:640px;height:640px}
+.use h2{color:var(--blue)}.use p{background:#fff;padding:6px 10px;margin:-6px -10px}
+.route{fill:none;stroke:var(--blue);stroke-width:5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.use:hover .route{animation:solve 1.5s var(--ease)}
+@keyframes solve{from{stroke-dashoffset:1}}
+.play{background:#07080D;color:#FFD75E}
+.play svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s var(--ease)}
+.play:hover svg{transform:scale(1.14)}
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
-      min-height: 100vh;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      /* layered radial glows for depth */
-      background-image:
-        radial-gradient(1100px 640px at 6% -12%, rgba(91, 141, 239, 0.34), transparent 60%),
-        radial-gradient(820px 560px at 102% 2%, rgba(111, 211, 199, 0.16), transparent 56%),
-        radial-gradient(900px 700px at 50% 116%, rgba(91, 141, 239, 0.12), transparent 60%);
-      background-attachment: fixed;
-    }
+section{padding:clamp(64px,9vw,120px) 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 28px;margin-bottom:clamp(26px,4vw,44px)}
+.head h2{font-size:clamp(28px,4vw,46px);line-height:1.3;font-weight:800;letter-spacing:-.02em}
+.head h2 span{display:inline-block}
+.more{font-weight:700;color:var(--blue);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.more:hover{text-decoration-thickness:3px}
 
-    a { color: inherit; }
+/* read */
+#read{background:var(--wood);color:#F6EBD8}
+#read .more{color:#F0C983}#read :focus-visible{outline-color:#F0C983}
+.reader{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:start}
+.cover{position:sticky;top:28px}
+.cover img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:#2b1d13}
+.cover p{font-family:var(--serif);font-size:clamp(20px,2.3vw,29px);line-height:1.75;margin-top:22px;min-height:3.5em}
+.titles a{display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:baseline;padding:9px 0 9px 16px;border-left:3px solid transparent;transition:border-color .2s,background .2s}
+.titles b{font-family:var(--serif);font-size:18px;font-weight:600}
+.titles span{font-size:13px;color:#B9A78F}.titles em{display:none;font-style:normal}
+.titles a:hover,.titles a:focus-visible,.titles a.on{border-color:var(--c);background:rgba(255,240,215,.07)}
 
-    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+/* use */
+.tools a{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:4px 28px;align-items:baseline;padding:21px 0;border-top:1px solid var(--line);transition:background .2s,padding .35s var(--ease)}
+.tools li:last-child a{border-bottom:1px solid var(--line)}
+.tools strong{font-size:clamp(18px,2.1vw,25px);line-height:1.45}
+.name{color:var(--sub);font-size:15px}.io{font-size:14px}.io i{font-style:normal;color:var(--blue);font-weight:800;margin:0 9px}
+.tools a:hover{background:#fff;padding-inline:16px}.tools a:hover strong{color:var(--blue)}
 
-    /* ---------- Hero ---------- */
-    .hero { padding: 84px 0 40px; position: relative; }
-    /* glow behind the headline */
-    .hero::before {
-      content: ""; position: absolute; z-index: -1;
-      left: -6%; top: 90px; width: 560px; height: 320px;
-      background: radial-gradient(closest-side, rgba(91, 141, 239, 0.40), transparent 72%);
-      filter: blur(28px); pointer-events: none;
-    }
-    .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
-    .brand-mark {
-      width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
-      display: grid; place-items: center;
-      font-weight: 800; font-size: 18px; letter-spacing: -0.04em;
-      color: #fff;
-      background: linear-gradient(135deg, var(--blue), #3D6FD0);
-      box-shadow: 0 6px 20px rgba(91, 141, 239, 0.35);
-    }
-    .brand-name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
-    .brand-sub { font-size: 12px; color: var(--muted); }
+/* play */
+#play{background:#07080D;color:#F3EEE4}
+#play .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px}
+#play h2{font-size:clamp(46px,8vw,100px);line-height:.95;letter-spacing:-.035em;font-weight:900;color:#FFD75E}
+#play p{margin-top:18px;max-width:32em;color:#CFC9BE}
+.launch{background:#FFD75E;color:#141006;font-weight:800;padding:16px 32px;border-radius:3px}.launch:hover{background:#fff}
+footer{padding:40px 0 56px;font-size:13px;color:var(--sub)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px}footer nav{display:flex;gap:20px}footer nav a{color:var(--ink);padding:4px 0}
 
-    .eyebrow {
-      font-size: 11px; letter-spacing: 0.16em; font-weight: 700;
-      color: var(--blue); text-transform: uppercase; margin-bottom: 16px;
-    }
-    .hero h1 {
-      font-size: clamp(34px, 6vw, 56px); font-weight: 800;
-      letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 18px;
-      background: linear-gradient(102deg, #FFFFFF 0%, #CFE0FF 42%, #6FA0F4 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .hero .lead {
-      font-size: clamp(15px, 2.2vw, 18px); color: var(--light);
-      max-width: 560px; line-height: 1.7;
-    }
-    .meta-row {
-      display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 26px;
-      font-size: 13px; color: var(--muted);
-    }
-    .meta-row span { display: inline-flex; align-items: center; gap: 7px; }
-    .meta-row .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
-
-    /* ---------- Toolbar (search + filters) ---------- */
-    .toolbar {
-      position: sticky; top: 0; z-index: 20;
-      margin: 40px 0 28px;
-      padding: 16px 0;
-      background: rgba(13, 27, 42, 0.82);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-soft);
-    }
-    .toolbar-inner { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
-
-    .search {
-      position: relative; flex: 1 1 260px; max-width: 380px;
-    }
-    .search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
-    .search input {
-      width: 100%; height: 44px; padding: 0 14px 0 42px;
-      background: var(--surface); color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px;
-      font-size: 14px; font-family: inherit;
-      transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
-    }
-    .search input::placeholder { color: var(--muted); }
-    .search input:focus {
-      outline: none; border-color: var(--blue);
-      box-shadow: 0 0 0 3px var(--blue-soft);
-    }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      height: 36px; padding: 0 16px; border-radius: 999px;
-      background: var(--surface); color: var(--light);
-      border: 1px solid var(--border); cursor: pointer;
-      font-size: 13px; font-weight: 600; font-family: inherit;
-      display: inline-flex; align-items: center; gap: 7px;
-      transition: all 0.16s var(--ease);
-    }
-    .chip:hover { border-color: var(--blue); color: var(--text); }
-    .chip[aria-pressed="true"] {
-      background: var(--blue); border-color: var(--blue); color: #fff;
-    }
-    .chip .count { font-size: 11px; opacity: 0.7; font-weight: 700; }
-    .chip:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--blue-soft); }
-
-    /* ---------- Cards grid ---------- */
-    .grid {
-      display: grid; gap: 16px;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      padding-bottom: 24px;
-    }
-    .card {
-      position: relative; display: flex; flex-direction: column;
-      text-decoration: none;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 22px;
-      overflow: hidden;
-      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
-    }
-    /* top accent line, tinted per category */
-    .card::before {
-      content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 100%;
-      background: var(--accent, var(--blue)); opacity: 0; transition: opacity 0.2s var(--ease);
-    }
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: color-mix(in srgb, var(--accent, var(--blue)) 55%, var(--border));
-      background: var(--surface-2);
-      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.36);
-    }
-    .card:hover::before { opacity: 1; }
-    .card:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--blue-soft); }
-
-    .card-icon {
-      width: 46px; height: 46px; border-radius: 11px; margin-bottom: 16px;
-      display: grid; place-items: center;
-      color: var(--accent, var(--blue));
-      background: color-mix(in srgb, var(--accent, var(--blue)) 14%, transparent);
-      border: 1px solid color-mix(in srgb, var(--accent, var(--blue)) 26%, transparent);
-      transition: transform 0.2s var(--ease);
-    }
-    .card:hover .card-icon { transform: scale(1.06) rotate(-3deg); }
-    .card-icon svg { width: 24px; height: 24px; }
-
-    .card-title {
-      font-size: 16px; font-weight: 700; color: var(--text);
-      margin-bottom: 7px; letter-spacing: -0.01em;
-      display: flex; align-items: center; gap: 8px;
-    }
-    .card-desc { font-size: 13.5px; color: var(--muted); line-height: 1.6; flex: 1; }
-
-    .card-foot {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-top: 18px;
-    }
-    .tag {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
-      padding: 4px 10px; border-radius: 999px;
-      color: var(--accent, var(--blue));
-      background: color-mix(in srgb, var(--accent, var(--blue)) 12%, transparent);
-    }
-    .go {
-      font-size: 13px; font-weight: 700; color: var(--muted);
-      display: inline-flex; align-items: center; gap: 4px;
-      transition: color 0.2s var(--ease), gap 0.2s var(--ease);
-    }
-    .card:hover .go { color: var(--accent, var(--blue)); gap: 8px; }
-
-    /* ---------- Empty state ---------- */
-    .empty {
-      display: none; text-align: center; padding: 64px 20px; color: var(--muted);
-    }
-    .empty.show { display: block; }
-    .empty strong { display: block; color: var(--light); font-size: 16px; margin-bottom: 6px; }
-
-    /* ---------- Library banner ---------- */
-    .library {
-      display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
-      margin-top: 32px; padding: 26px 28px; border-radius: var(--radius);
-      text-decoration: none; color: inherit;
-      background: linear-gradient(120deg, #1a1530, #14223a);
-      border: 1px solid #2c2750;
-      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
-    }
-    .library:hover { transform: translateY(-3px); border-color: #6a5acf; box-shadow: 0 14px 38px rgba(0,0,0,.4); }
-    .library .lib-ico { font-size: 30px; line-height: 1; }
-    .library .lib-txt { flex: 1; min-width: 200px; }
-    .library .lib-txt b { display: block; font-size: 16px; font-weight: 700; letter-spacing: .02em; }
-    .library .lib-txt span { font-size: 13px; color: var(--muted); }
-    .library .lib-go { font-size: 13px; font-weight: 700; color: #b9a8ff; display: inline-flex; gap: 6px; transition: gap 0.2s var(--ease); }
-    .library:hover .lib-go { gap: 10px; }
-    .library.arcade { background: linear-gradient(120deg, #2a1216, #112230); border-color: #3a2433; margin-top: 14px; }
-    .library.arcade:hover { border-color: #ff6b73; }
-    .library.arcade .lib-go { color: #6fe0a0; }
-
-    /* ---------- Footer ---------- */
-    .footer {
-      margin-top: 72px; padding: 32px 0 64px;
-      border-top: 1px solid var(--border-soft);
-      display: flex; flex-wrap: wrap; gap: 16px;
-      align-items: center; justify-content: space-between;
-      font-size: 12.5px; color: var(--muted);
-    }
-    .footer-links { display: flex; gap: 20px; }
-    .footer-links a { color: var(--light); text-decoration: none; transition: color 0.16s; }
-    .footer-links a:hover { color: var(--blue); }
-
-    @media (max-width: 560px) {
-      .hero { padding: 56px 0 28px; }
-      .toolbar-inner { gap: 12px; }
-      .search { max-width: none; }
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; animation: none !important; }
-      html { scroll-behavior: auto; }
-    }
-  </style>
+@media(max-width:760px){
+  header nav a[href^="#"]{display:none}
+  .doors{flex-direction:column;height:auto}.door,.door:hover,.door:focus-visible{flex:none;height:176px}
+  .door h2{writing-mode:horizontal-tb;font-size:60px}.spines{height:88%}
+  .reader{display:block}.cover{display:none}
+  .titles a{border-left-color:var(--c);padding:13px 0 13px 16px}.titles a.on:not(:focus-visible){background:none}.titles em{display:block;grid-column:1/-1;font-size:14px;color:#D9C9B2;margin-top:3px}
+  .tools a{grid-template-columns:1fr;padding:18px 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <div class="container">
+<header><div class="in"><a class="logo" href="./">K' Lab</a>
+  <nav aria-label="サイト"><a href="#read">読む</a><a href="#use">使う</a><a href="#play">遊ぶ</a><a href="https://x.com/kp_rei_" target="_blank" rel="noopener">X</a><a href="https://note.com/kp_rei_" target="_blank" rel="noopener">note</a></nav></div></header>
+<main>
+  <div class="in"><h1>思考と実装で、<wbr>現代を解く。</h1></div>
 
-    <!-- ===== Hero ===== -->
-    <header class="hero">
-      <div class="brand">
-        <div class="brand-mark">K'</div>
-        <div>
-          <div class="brand-name">K' Intelligence</div>
-          <div class="brand-sub">思考と実装で、現代を解く</div>
-        </div>
-      </div>
-
-      <div class="eyebrow">Tools &amp; Documents</div>
-      <h1>K' Lab</h1>
-      <p class="lead">K'が公開する、ブラウザだけで完結するツール集。インストール不要・サーバー不要・無料。試して、使って、現代を解く道具にする。</p>
-
-      <div class="meta-row">
-        <span><span class="dot"></span><strong id="toolCount">6</strong>&nbsp;ツール</span>
-        <span><span class="dot"></span>ブラウザ完結</span>
-        <span><span class="dot"></span>サーバー不要・無料</span>
-      </div>
-    </header>
-
-    <!-- ===== Toolbar ===== -->
-    <div class="toolbar">
-      <div class="toolbar-inner">
-        <div class="search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-          <input id="search" type="search" placeholder="ツールを検索…" aria-label="ツールを検索" autocomplete="off">
-        </div>
-        <div class="chips" id="chips" role="group" aria-label="カテゴリで絞り込み">
-          <button class="chip" data-cat="all" aria-pressed="true">すべて</button>
-          <button class="chip" data-cat="viz" aria-pressed="false">可視化</button>
-          <button class="chip" data-cat="img" aria-pressed="false">画像</button>
-          <button class="chip" data-cat="conv" aria-pressed="false">変換</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ===== Cards ===== -->
-    <main class="grid" id="grid">
-
-      <a class="card" href="tools/maze/" data-cat="viz" data-title="迷路 経路探索 ビジュアライザー maze" style="--accent: var(--c-viz)">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h6V3M15 3v6h6M9 9v6h6M15 21v-6h-6"/></svg>
-        </div>
-        <div class="card-title">迷路 &amp; 経路探索ビジュアライザー</div>
-        <div class="card-desc">DFS・Prim・Kruskalで迷路を生成し、BFS・Dijkstra・A*で最短経路を探索。アルゴリズムごとの探索パターンをリアルタイムで可視化。</div>
-        <div class="card-foot"><span class="tag">可視化</span><span class="go">開く <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-
-      <a class="card" href="tools/thumbgen/" data-cat="img" data-title="サムネイル 合成 thumbnail thumbgen 画像" style="--accent: var(--c-img)">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M3 16l5-4 4 3 3-3 6 5"/></svg>
-        </div>
-        <div class="card-title">サムネイル合成</div>
-        <div class="card-desc">背景画像にテキストを合成して1280×670pxのサムネイルを生成。フォント・サイズ・カラー・位置を調整してPNGダウンロード。</div>
-        <div class="card-foot"><span class="tag">画像</span><span class="go">開く <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-
-      <a class="card" href="tools/gamble-simulator/" data-cat="viz" data-title="ギャンブル 損失 シミュレーター ロト 競馬 パチンコ gamble" style="--accent: var(--c-viz)">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M7 9l3 3 3-4 4 6"/></svg>
-        </div>
-        <div class="card-title">ギャンブル損失シミュレーター</div>
-        <div class="card-desc">ロト・競馬・競輪・競艇・パチンコ — 続けると本当はいくら損するのか。還元率・期待損失・機会コストを可視化。</div>
-        <div class="card-foot"><span class="tag">可視化</span><span class="go">開く <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-
-      <a class="card" href="tools/dotart/" data-cat="img" data-title="ドット絵 コンバーター pixel dotart 画像変換" style="--accent: var(--c-img)">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-        </div>
-        <div class="card-title">ドット絵コンバーター</div>
-        <div class="card-desc">写真・画像をドット絵に変換。サイズ・パレット（ゲームボーイ/ファミコン/セピアなど）・形状・ディザリングを自由に設定。ブラウザ完結。</div>
-        <div class="card-foot"><span class="tag">画像</span><span class="go">開く <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-
-      <a class="card" href="tools/md2html/" data-cat="conv" data-title="Markdown HTML 変換 md2html マークダウン" style="--accent: var(--c-conv)">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15V9l2.5 3L12 9v6"/><path d="M16 9v4m0 0 1.8-2M16 13l-1.8-2"/></svg>
-        </div>
-        <div class="card-title">Markdown → HTML 変換</div>
-        <div class="card-desc">MarkdownをリアルタイムプレビューしながらそのままHTMLに変換。左右分割・HTMLソース表示・ファイルダウンロードに対応。</div>
-        <div class="card-foot"><span class="tag">変換</span><span class="go">開く <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-
-      <a class="card" href="tools/qrgen/" data-cat="conv" data-title="QR コード 生成 qrgen URL" style="--accent: var(--c-conv)">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h.01M21 21v-4M17.5 21H17"/></svg>
-        </div>
-        <div class="card-title">QRコード生成</div>
-        <div class="card-desc">URL・テキストをQRコードに変換。ドット形状・コーナー形状・カラー・中央ロゴをカスタマイズ可能。PNG / SVGでダウンロード。</div>
-        <div class="card-foot"><span class="tag">変換</span><span class="go">開く <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-
-      <a class="card" href="tools/videolab/" data-cat="conv" data-title="動画 変換 ffmpeg トリミング GIF 圧縮 サムネイル 音声抽出 videolab" style="--accent: var(--c-conv)">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
-        </div>
-        <div class="card-title">動画変換スタジオ</div>
-        <div class="card-desc">動画のフォーマット変換・トリミング・圧縮・GIF化・サムネイル抽出・音声抽出。ffmpeg.wasmでブラウザ完結、サーバー送信なし。</div>
-        <div class="card-foot"><span class="tag">変換</span><span class="go">開く <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-
-    </main>
-
-    <div class="empty" id="empty">
-      <strong>該当するツールがありません</strong>
-      別のキーワードやカテゴリで試してください。
-    </div>
-
-    <!-- ===== Library ===== -->
-    <a class="library" href="books/index.html">
-      <span class="lib-ico">📚</span>
-      <span class="lib-txt">
-        <b>K' Library — 書架</b>
-        <span>文字とデザインで語るビジュアル・エッセイ集。本棚から一冊を選んでひらく。</span>
-      </span>
-      <span class="lib-go">書架へ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </a>
-
-    <!-- ===== Arcade ===== -->
-    <a class="library arcade" href="games/starfighter.html">
-      <span class="lib-ico">🎮</span>
-      <span class="lib-txt">
-        <b>K' Arcade — STAR FIGHTER</b>
-        <span>スターウォーズ風シューティング。TIEを撃ち、ボスを倒し、武器を強化して生き残れ。</span>
-      </span>
-      <span class="lib-go">遊ぶ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </a>
-
-    <!-- ===== Footer ===== -->
-    <footer class="footer">
-      <div>© <span id="year"></span> K' Intelligence — 思考と実装で、現代を解く</div>
-      <div class="footer-links">
-        <a href="https://x.com/kp_rei_" target="_blank" rel="noopener">X</a>
-        <a href="https://note.com/kp_rei_" target="_blank" rel="noopener">note</a>
-        <a href="https://github.com/gor565/kp-lab" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </footer>
-
+  <div class="doors">
+    <a class="door read" href="#read"><div class="spines" aria-hidden="true"><i style="--c:#8FB0FF;--h:78%"></i><i style="--c:#E0A94E;--h:86%"></i><i style="--c:#C97A5A;--h:74%"></i><i style="--c:#F5C842;--h:92%"></i><i style="--c:#C0A888;--h:70%"></i><i style="--c:#c8a96e;--h:81%"></i><i style="--c:#7FA8CE;--h:88%"></i><i style="--c:#D4A017;--h:76%"></i><i style="--c:#e23b3b;--h:84%"></i><i style="--c:#e8d49a;--h:72%"></i><i style="--c:#D8C9A8;--h:90%"></i><i style="--c:#e07a4a;--h:79%"></i><i style="--c:#D9B65A;--h:85%"></i><i style="--c:#FFB23E;--h:94%"></i><i style="--c:#FF2D34;--h:82%"></i><i style="--c:#E0A030;--h:75%"></i></div><h2>読む</h2><p><b><span data-count="titles">16</span>冊</b>本と映画のエッセイ</p></a>
+    <a class="door use" href="#use"><svg viewBox="0 0 640 640" aria-hidden="true"><path class="route" pathLength="1" d="M0 96H96V32H192V160H64V256H224V352H128V480H224V640"/></svg><h2>使う</h2><p><b><span data-count="tools">7</span>個</b>ブラウザだけで動く道具</p></a>
+    <a class="door play" href="#play"><svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#FFD75E" stroke-width="1.6"><path d="M-60 60 190 290V310L-60 640M460 60 210 290V310L460 640" opacity=".85"/><path d="M15 129V541H385V129M95 203V435H305V203M145 249V369H255V249M172 273V334H228V273" opacity=".5"/><circle cx="200" cy="300" r="5" fill="#fff" stroke="none"/><circle cx="200" cy="300" r="17"/></svg><h2>遊ぶ</h2><p><b>1本</b>シューティングゲーム</p></a>
   </div>
 
-  <script>
-    (function () {
-      var search = document.getElementById('search');
-      var chips  = Array.prototype.slice.call(document.querySelectorAll('.chip'));
-      var cards  = Array.prototype.slice.call(document.querySelectorAll('.card'));
-      var empty  = document.getElementById('empty');
-      var activeCat = 'all';
+  <section id="read"><div class="in">
+    <div class="head"><h2><span>あらすじではなく、</span><span>入口から。</span></h2><a class="more" href="books/index.html">書架で背表紙から選ぶ</a></div>
+    <div class="reader">
+      <div class="cover" aria-hidden="true"><img id="cover" src="og/galaxy-railroad.jpg" alt="" width="1200" height="630"><p id="hook">死者を乗せた夜汽車が、「ほんとうのさいわい」を探して走る。</p></div>
+      <ul class="titles" id="titles">
+        <li><a href="books/galaxy-railroad.html" data-img="og/galaxy-railroad.jpg" style="--c:#8FB0FF"><b>銀河鉄道の夜</b><span>宮沢賢治</span><em>死者を乗せた夜汽車が、「ほんとうのさいわい」を探して走る。</em></a></li>
+        <li><a href="books/sherlock.html" data-img="og/sherlock.jpg" style="--c:#E0A94E"><b>シャーロック・ホームズ</b><span>A.C.ドイル</span><em>根拠はすべて、あなたの袖口にある。3秒で職業を当てる男。</em></a></li>
+        <li><a href="books/nichiyu.html" data-img="og/nichiyu.jpg" style="--c:#C97A5A"><b>日ユ同祖論</b><span>検証ファイル</span><em>証拠は、ない。それでも消えない仮説には、理由がある。</em></a></li>
+        <li><a href="books/fermat.html" data-img="og/fermat.jpg" style="--c:#F5C842"><b>フェルマーの最終定理</b><span>サイモン・シン</span><em>343年、誰も解けなかった。解いた男は7年間、誰にも言わなかった。</em></a></li>
+        <li><a href="books/ningen-shikkaku.html" data-img="og/ningen-shikkaku.jpg" style="--c:#C0A888"><b>人間失格</b><span>太宰 治</span><em>「失格」と呼ばれた男を、誰も責めなかった。</em></a></li>
+        <li><a href="books/kafka.html" data-img="og/kafka.jpg" style="--c:#c8a96e"><b>変身</b><span>F.カフカ</span><em>虫になった朝より、家族が慣れていく夕方のほうが、怖い。</em></a></li>
+        <li><a href="books/hakase.html" data-img="og/hakase.jpg" style="--c:#7FA8CE"><b>博士の愛した数式</b><span>小川洋子</span><em>記憶は80分しかもたない。それでも、愛は定義できる。</em></a></li>
+        <li><a href="books/hyakunen.html" data-img="og/hyakunen.jpg" style="--c:#D4A017"><b>百年の孤独</b><span>G.G.マルケス</span><em>同じ名前が22人。忘却は、こうして一族を滅ぼす。</em></a></li>
+        <li><a href="books/1984.html" data-img="og/1984.jpg" style="--c:#e23b3b"><b>1984年</b><span>G.オーウェル</span><em>言葉を減らせば、思想は消える。辞書が凶器になる話。</em></a></li>
+        <li><a href="books/borges.html" data-img="og/borges.jpg" style="--c:#e8d49a"><b>伝奇集</b><span>J.L.ボルヘス</span><em>無限の図書館には、この一行も、すでに収蔵されている。</em></a></li>
+        <li><a href="books/suna-no-onna.html" data-img="og/suna-no-onna.jpg" style="--c:#D8C9A8"><b>砂の女</b><span>安部公房</span><em>砂は、皮膚のどこにでも入り込む。それでも逃げない理由。</em></a></li>
+        <li><a href="books/oku-no-hosomichi.html" data-img="og/oku-no-hosomichi.jpg" style="--c:#e07a4a"><b>おくのほそ道</b><span>松尾芭蕉</span><em>46歳。家を売って、二四〇〇キロを歩いた。</em></a></li>
+        <li><a href="books/starwars/prequel.html" data-img="og/starwars-prequel.jpg" style="--c:#D9B65A"><b>プリクエル I–III</b><span>STAR WARS</span><em>英雄の堕落は、善意から始まる。</em></a></li>
+        <li><a href="books/starwars/original.html" data-img="og/starwars-original.jpg" style="--c:#FFB23E"><b>オリジナル IV–VI</b><span>STAR WARS</span><em>農場の少年が、銀河を継ぐ。神話は三幕で語られる。</em></a></li>
+        <li><a href="books/starwars/sequel.html" data-img="og/starwars-sequel.jpg" style="--c:#FF2D34"><b>シークエル VII–IX</b><span>STAR WARS</span><em>継承とは、何を燃やすかを選ぶことだった。</em></a></li>
+        <li><a href="books/apocalypse-now.html" data-img="og/apocalypse-now.jpg" style="--c:#E0A030"><b>地獄の黙示録</b><span>F.コッポラ</span><em>川を遡るほど、文明が剥がれていく。</em></a></li>
+      </ul>
+    </div>
+  </div></section>
 
-      // category counts on chips
-      var counts = { all: cards.length, viz: 0, img: 0, conv: 0 };
-      cards.forEach(function (c) { counts[c.dataset.cat]++; });
-      chips.forEach(function (chip) {
-        var n = counts[chip.dataset.cat];
-        var s = document.createElement('span');
-        s.className = 'count'; s.textContent = n;
-        chip.appendChild(s);
-      });
+  <section id="use"><div class="in">
+    <div class="head"><h2><span>入れて、出てくる。</span><span>それだけの道具。</span></h2></div>
+    <ul class="tools" id="tools">
+        <li><a href="tools/videolab/"><strong>動画を切る、軽くする、GIFにする</strong><span class="name">動画変換スタジオ</span><span class="io">動画<i aria-label="から">→</i>MP4・GIF・音声</span></a></li>
+        <li><a href="tools/thumbgen/"><strong>記事の見出し画像をつくる</strong><span class="name">サムネイル合成</span><span class="io">写真＋文字<i aria-label="から">→</i>PNG 1280×670</span></a></li>
+        <li><a href="tools/dotart/"><strong>写真をドット絵にする</strong><span class="name">ドット絵コンバーター</span><span class="io">写真<i aria-label="から">→</i>PNG</span></a></li>
+        <li><a href="tools/qrgen/"><strong>色とロゴ入りのQRをつくる</strong><span class="name">QRコード生成</span><span class="io">URL・文字<i aria-label="から">→</i>PNG・SVG</span></a></li>
+        <li><a href="tools/md2html/"><strong>原稿をそのままWebページにする</strong><span class="name">Markdown → HTML 変換</span><span class="io">Markdown<i aria-label="から">→</i>HTML</span></a></li>
+        <li><a href="tools/gamble-simulator/"><strong>賭け続けた損失を見る</strong><span class="name">ギャンブル損失シミュレーター</span><span class="io">賭け金と回数<i aria-label="から">→</i>損失の推移</span></a></li>
+        <li><a href="tools/maze/"><strong>アルゴリズムの探し方を眺める</strong><span class="name">迷路 &amp; 経路探索</span><span class="io">迷路<i aria-label="から">→</i>最短経路</span></a></li>
+    </ul>
+  </div></section>
 
-      function apply() {
-        var q = search.value.trim().toLowerCase();
-        var shown = 0;
-        cards.forEach(function (card) {
-          var matchCat = activeCat === 'all' || card.dataset.cat === activeCat;
-          var hay = (card.dataset.title + ' ' + card.textContent).toLowerCase();
-          var matchText = q === '' || hay.indexOf(q) !== -1;
-          var show = matchCat && matchText;
-          card.style.display = show ? '' : 'none';
-          if (show) shown++;
-        });
-        empty.classList.toggle('show', shown === 0);
-      }
-
-      search.addEventListener('input', apply);
-
-      chips.forEach(function (chip) {
-        chip.addEventListener('click', function () {
-          activeCat = chip.dataset.cat;
-          chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
-          apply();
-        });
-      });
-
-      // "/" focuses search
-      document.addEventListener('keydown', function (e) {
-        if (e.key === '/' && document.activeElement !== search) {
-          e.preventDefault(); search.focus();
-        }
-      });
-
-      document.getElementById('year').textContent = new Date().getFullYear();
-    })();
-  </script>
+  <section id="play"><div class="in"><div><h2>STAR<br>FIGHTER</h2><p>X-wingで6つのミッションへ。最後に待つのは、デス・スターの溝。</p></div><a class="launch" href="games/starfighter.html">出撃する</a></div></section>
+</main>
+<footer><div class="in"><div>© <span id="year">2026</span> K' Intelligence<br>書架の各ページには、アフィリエイトリンク（PR）を含むものがあります。</div>
+  <nav aria-label="外部リンク"><a href="https://x.com/kp_rei_" target="_blank" rel="noopener">X</a><a href="https://note.com/kp_rei_" target="_blank" rel="noopener">note</a><a href="https://github.com/gor565/kp-lab" target="_blank" rel="noopener">GitHub</a></nav></div></footer>
+<script>
+(() => {
+  document.getElementById('year').textContent = new Date().getFullYear();
+  // Counts always follow the actual lists
+  document.querySelectorAll('[data-count]').forEach(e => { e.textContent = document.getElementById(e.dataset.count).children.length; });
+  const img = document.getElementById('cover'), hook = document.getElementById('hook');
+  const links = [...document.querySelectorAll('#titles a')];
+  const show = a => {
+    links.forEach(l => l.classList.toggle('on', l === a));
+    img.src = a.dataset.img; hook.textContent = a.querySelector('em').textContent;
+  };
+  links.forEach(a => { a.addEventListener('mouseenter', () => show(a)); a.addEventListener('focus', () => show(a)); });
+  links[0].classList.add('on');
+})();
+</script>
 </body>
 </html>

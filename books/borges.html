@@ -4,6 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>伝奇集 — K' Library</title>
+<!-- share:start -->
+<meta name="description" content="無限の図書館には、この一行もすでに収蔵されている。ボルヘス『伝奇集』のビジュアル・エッセイ。">
+<link rel="canonical" href="https://gor565.github.io/kp-lab/books/borges.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="K' Lab">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gor565.github.io/kp-lab/books/borges.html">
+<meta property="og:title" content="伝奇集 — K&#x27; Library">
+<meta property="og:description" content="無限の図書館には、この一行もすでに収蔵されている。ボルヘス『伝奇集』のビジュアル・エッセイ。">
+<meta property="og:image" content="https://gor565.github.io/kp-lab/og/borges.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- share:end -->
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
 
@@ -306,7 +320,17 @@
       opacity: 1;
       transform: translateY(0);
     }
-  </style>
+      /* ── PURCHASE: catalogue card ── */
+    .catalog { position: relative; z-index: 1; padding: 70px 24px 90px; }
+    .catalog-card { position: relative; max-width: 480px; margin: 0 auto; padding: 30px 32px 58px; background: var(--parchment); color: #2e1f0a; transform: rotate(-1deg); box-shadow: 0 18px 50px rgba(0,0,0,0.5); font-family: 'EB Garamond', 'Noto Serif JP', serif; }
+    .catalog-card::before { content: ''; position: absolute; left: 0; right: 0; top: 74px; border-top: 1px solid #b0523a; }
+    .catalog-card::after { content: ''; position: absolute; left: 50%; bottom: 16px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: var(--sepia-dark); }
+    .catalog-card b { display: block; font-size: 1.15rem; height: 44px; }
+    .catalog-card p { margin-top: 18px; font-size: 0.95rem; line-height: 1.9; }
+    .catalog-card a { display: inline-block; margin-top: 14px; color: #7a2413; font-weight: 700; font-size: 1.05rem; text-underline-offset: 5px; }
+    .catalog-card a:hover, .catalog-card a:focus-visible { color: #1a1208; }
+    .catalog-pr { margin-top: 26px; text-align: center; font-size: 0.72rem; color: #b7a582; }
+</style>
 </head>
 <body>
 
@@ -401,6 +425,16 @@
     出口は、ない。
   </p>
 </section>
+
+<aside class="catalog" data-cta>
+  <div class="catalog-card">
+    <b>ボルヘス, J. L.『伝奇集』</b>
+    <p>所蔵：無限の回廊のどこか。<br>到達までの推定時間：永遠。<br>ただし、次の経路に限り例外とする。</p>
+    <!-- 楽天リンク(a.r10.to)は発行後にここへ併設し、PR表記を「楽天・Amazon」に改める -->
+    <a href="https://www.amazon.co.jp/s?k=%E4%BC%9D%E5%A5%87%E9%9B%86%20%E3%83%9C%E3%83%AB%E3%83%98%E3%82%B9&amp;tag=kplab-22" target="_blank" rel="sponsored noopener">Amazonで読む →</a>
+  </div>
+  <p class="catalog-pr">※本リンクはAmazonアフィリエイトを含みます（PR）</p>
+</aside>
 
 <footer>
   <span>K' Library</span> &nbsp;／&nbsp; ビジュアル書架 &nbsp;／&nbsp; 伝奇集 © J.L. Borges
