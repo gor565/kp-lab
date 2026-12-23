@@ -136,6 +136,14 @@
   .b-oku .ttl{color:#2a2620;} .b-oku .label,.b-oku .top{color:#bf4a26; border-color:rgba(191,74,38,.35);}
   .b-apocalypse{background:linear-gradient(90deg,#0a0f0a,#1a2616,#0a0f0a); width:52px; height:258px;}
   .b-apocalypse .ttl,.b-apocalypse .label,.b-apocalypse .top{color:#E0A030;}
+  .b-yabu{background:linear-gradient(90deg,#4d7f6c,#7fa894,#4d7f6c); width:48px; height:238px;}
+  .b-yabu .ttl,.b-yabu .label,.b-yabu .top{color:#0c211c; border-color:rgba(12,33,28,.35);}
+  .b-spring{background:linear-gradient(90deg,#aecb78,#cfe6a0,#aecb78); width:54px; height:252px;}
+  .b-spring .ttl,.b-spring .label,.b-spring .top{color:#20321a; border-color:rgba(32,50,26,.35);}
+  .b-2001{background:#050505; width:58px; height:262px;}
+  .b-2001 .ttl{color:#f1efec;} .b-2001 .label,.b-2001 .top{color:#ff4a2e;}
+  .b-algernon{background:linear-gradient(90deg,#dcc873,#fbf0b4,#dcc873); width:56px; height:264px;}
+  .b-algernon .ttl{color:#2b2a35;} .b-algernon .label,.b-algernon .top{color:#2f4ea1; border-color:rgba(47,78,161,.35);}
 
   /* ---- 浮遊する栞カード（手をかざした本の「入口の一行」・常に視界内） ---- */
   #desk{
@@ -193,7 +201,7 @@
 
     <div class="bookcase">
       <div class="shelf">
-        <span class="cat">物語 と 探究 / Tales &amp; Inquiry</span>
+        <span class="cat">物語 / Tales</span>
         <div class="row">
           <a class="book b-galaxy" href="galaxy-railroad.html" data-accent="#8FB0FF"
              data-hook="死者を乗せた夜汽車が、「ほんとうのさいわい」を探して走る。">
@@ -203,13 +211,9 @@
              data-hook="根拠はすべて、あなたの袖口にある。3秒で職業を当てる男。">
             <span class="top">A.C.ドイル</span><span class="ttl">シャーロック・ホームズ</span><span class="label">探偵</span>
           </a>
-          <a class="book b-nichiyu" href="nichiyu.html" data-accent="#C97A5A"
-             data-hook="証拠は、ない。それでも消えない仮説には、理由がある。">
-            <span class="top">検証ファイル</span><span class="ttl">日ユ同祖論</span><span class="label">仮説</span>
-          </a>
-          <a class="book b-fermat" href="fermat.html" data-accent="#F5C842"
-             data-hook="343年、誰も解けなかった。解いた男は7年間、誰にも言わなかった。">
-            <span class="top">サイモン・シン</span><span class="ttl">フェルマーの最終定理</span><span class="label">数学</span>
+          <a class="book b-yabu" href="yabu-no-naka.html" data-accent="#9CC9AE"
+             data-hook="三人が三人とも、「自分が殺した」と言う。">
+            <span class="top">芥川龍之介</span><span class="ttl">藪の中</span><span class="label">証言・真相</span>
           </a>
           <a class="book b-shikkaku" href="ningen-shikkaku.html" data-accent="#C0A888"
              data-hook="「失格」と呼ばれた男を、誰も責めなかった。">
@@ -239,6 +243,29 @@
              data-hook="砂は、皮膚のどこにでも入り込む。それでも逃げない理由。">
             <span class="top">安部公房</span><span class="ttl">砂の女</span><span class="label">砂・実存</span>
           </a>
+          <a class="book b-algernon" href="algernon.html" data-accent="#F2DF85"
+             data-hook="賢くなったあなたは、昔の友だちの笑いの意味に気づく。">
+            <span class="top">D.キイス</span><span class="ttl">アルジャーノンに花束を</span><span class="label">知能・報告書</span>
+          </a>
+        </div>
+        <div class="plank"></div>
+      </div>
+
+      <div class="shelf">
+        <span class="cat">探究 と 紀行 / Inquiry</span>
+        <div class="row">
+          <a class="book b-nichiyu" href="nichiyu.html" data-accent="#C97A5A"
+             data-hook="証拠は、ない。それでも消えない仮説には、理由がある。">
+            <span class="top">検証ファイル</span><span class="ttl">日ユ同祖論</span><span class="label">仮説</span>
+          </a>
+          <a class="book b-spring" href="silent-spring.html" data-accent="#CFE6A0"
+             data-hook="がんと闘いながら書き上げ、出版の一年半後に世を去った。">
+            <span class="top">R.カーソン</span><span class="ttl">沈黙の春</span><span class="label">鳥・農薬</span>
+          </a>
+          <a class="book b-fermat" href="fermat.html" data-accent="#F5C842"
+             data-hook="343年、誰も解けなかった。解いた男は7年間、誰にも言わなかった。">
+            <span class="top">サイモン・シン</span><span class="ttl">フェルマーの最終定理</span><span class="label">数学</span>
+          </a>
           <a class="book b-oku" href="oku-no-hosomichi.html" data-accent="#e07a4a"
              data-hook="46歳。家を売って、二四〇〇キロを歩いた。">
             <span class="top">松尾芭蕉</span><span class="ttl">おくのほそ道</span><span class="label">紀行・絵巻</span>
@@ -265,6 +292,10 @@
           <a class="book b-apocalypse" href="apocalypse-now.html" data-accent="#E0A030"
              data-hook="川を遡るほど、文明が剥がれていく。">
             <span class="top">F.コッポラ</span><span class="ttl">地獄の黙示録</span><span class="label">1979</span>
+          </a>
+          <a class="book b-2001" href="2001.html" data-accent="#FF4A2E"
+             data-hook="最初の台詞まで、約25分。">
+            <span class="top">S.キューブリック</span><span class="ttl">2001年宇宙の旅</span><span class="label">1968</span>
           </a>
         </div>
         <div class="plank"></div>

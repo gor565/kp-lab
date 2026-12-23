@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2001年宇宙の旅 — 最初の台詞まで、約25分 ｜ K' Library</title>
+<!-- share:start -->
+<link rel="canonical" href="https://gor565.github.io/kp-lab/books/2001.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="K' Lab">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gor565.github.io/kp-lab/books/2001.html">
+<meta property="og:title" content="2001年宇宙の旅 — 最初の台詞まで、約25分 ｜ K&#x27; Library">
+<meta property="og:description" content="最初の台詞まで、約25分。キューブリック『2001年宇宙の旅』を、近づいてくる黒い板とともに体験するビジュアル・エッセイ。">
+<meta property="og:image" content="https://gor565.github.io/kp-lab/og/2001.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- share:end -->
+<meta name="description" content="最初の台詞まで、約25分。キューブリック『2001年宇宙の旅』を、近づいてくる黒い板とともに体験するビジュアル・エッセイ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;400&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html{background:#000;scroll-snap-type:y proximity}
+body{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;color:#f1efec;font-size:17px;line-height:2;overflow-x:hidden}
+a{color:inherit}:focus-visible{outline:2px solid #ff2a1a;outline-offset:4px}
+h1,h2,h3,.big,.lead p,.seat b,.hook{word-break:auto-phrase;text-wrap:balance}
+/* backdrop (z0) < monolith (z1) < words (z2) < white room (z3) */
+.s{position:relative;height:100vh;height:100svh;scroll-snap-align:start}
+.bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.bg svg{position:absolute;inset:0;width:100%;height:100%}
+#slab{position:fixed;z-index:1;left:50%;top:50%;width:400px;height:900px;margin:-450px 0 0 -200px;background:#000;transform:scale(.1);will-change:transform;pointer-events:none}
+.w{position:absolute;z-index:2;width:min(330px,27vw)}
+.w p+p{margin-top:1em}
+.w.l{left:clamp(20px,6vw,100px);bottom:13vh}.w.r{right:clamp(20px,6vw,100px);bottom:13vh}
+.w h2{font-weight:700;font-size:clamp(24px,2.5vw,36px);line-height:1.55;margin-bottom:.5em}
+.year{position:absolute;z-index:2;top:50%;left:0;right:0;transform:translateY(-50%);display:flex;justify-content:center;gap:min(17vh,20vw);font:200 min(34vh,24vw)/1 Jost,sans-serif}
+.year span{flex:1}.year span:first-child{text-align:right}
+.t0{position:absolute;z-index:2;left:0;right:0;bottom:7vh;text-align:center}
+.t0 h1{font-weight:700;font-size:clamp(20px,2.2vw,30px);line-height:1.6}
+.t0 p{font-size:15px;color:#c9c3bd}
+.mid{position:absolute;z-index:2;inset:0;display:grid;place-content:center;text-align:center;padding:24px}
+.mid h2{font-weight:700;font-size:clamp(24px,2.9vw,40px);line-height:1.7}
+.mid p{max-width:27em;margin:18px auto 0}
+.eye{position:absolute;z-index:2;left:50%;top:50%;width:min(24vh,24vw);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#ffe9a8 0 4%,#ff3a1c 9%,#c30c00 26%,#4d0300 52%,#120000 70%);box-shadow:0 0 0 3px #55524f,0 0 0 9px #1a1918,0 0 0 11px #6d6965}
+.sing p{font-size:clamp(19px,2vw,26px);line-height:2.1;margin:0 auto;max-width:none}
+.sing p:nth-child(2){letter-spacing:.22em;padding-left:.22em;opacity:.85}.sing p:nth-child(3){letter-spacing:.6em;padding-left:.6em;opacity:.65}.sing p:nth-child(4){letter-spacing:1.1em;padding-left:1.1em;opacity:.6}
+
+.room{position:relative;z-index:3;background:#f3f4f1;color:#111;scroll-snap-align:start;min-height:100svh}
+.room .floor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);padding:clamp(70px,15vh,160px) clamp(20px,8vw,130px);
+  background:linear-gradient(#d3d8d3 1px,transparent 1px) 0 0/100% 120px,linear-gradient(90deg,#d3d8d3 1px,transparent 1px) 50% 0/120px 100%,#f3f4f1}
+.room h2{font-weight:700;font-size:clamp(29px,4vw,56px);line-height:1.5}
+.room .tx{background:#f3f4f1;padding:4px 0}.room .tx p+p{margin-top:1.3em}
+.room h3{font-size:21px;margin:2em 0 .4em;line-height:1.5}
+.src{font-size:14px;color:#444}
+.door{background:#f3f4f1;padding:70px 20px 40px;text-align:center}
+.door a.go{display:grid;place-content:center;width:200px;height:450px;margin:0 auto;background:#000;color:#fff;text-decoration:none;font-weight:700;line-height:2;transition:transform .5s}
+.door a.go:hover{transform:scale(1.05)}.door a.go i{display:block;width:12px;height:12px;border-radius:50%;background:#ff2a1a;margin:14px auto 0}
+.door .pr{font-size:13px;margin-top:20px}
+footer{background:#f3f4f1;text-align:center;font-size:14px;padding:20px 20px 50px}
+@media(max-width:760px){
+  .w.l,.w.r{left:22px;right:22px;width:auto;bottom:6vh}
+  .w{font-size:16px;line-height:1.85}.year{gap:27vw;font-size:25vw}
+  #slab{top:32%}.earth{display:none}.obj{transform:translate(800px,515px) rotate(-12deg) scale(.6)}.w.hl{bottom:23vh}
+  .eye{top:32%}
+  .room .floor{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-snap-type:none}.door a.go{transition:none}}
+</style>
+</head>
+<body>
+<div id="slab" aria-hidden="true"></div>
+
+<header class="s s0"><div class="bg"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="g0" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff5a2a"/><stop offset=".3" stop-color="#8d1708"/><stop offset=".7" stop-color="#2a0603"/><stop offset="1" stop-color="#050202"/></radialGradient></defs><rect width="1600" height="900" fill="#050202"/><circle cx="800" cy="450" r="640" fill="url(#g0)"/></svg></div>
+  <div class="year" aria-hidden="true"><span>20</span><span>01</span></div>
+  <div class="t0"><h1>最初の台詞まで、約25分。</h1><p>『2001年宇宙の旅』スタンリー・キューブリック監督、1968年</p></div></header>
+
+<main>
+<section class="s"><div class="bg"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g1" x2="0" y2="1"><stop offset="0" stop-color="#160504"/><stop offset=".6" stop-color="#8a2312"/><stop offset=".72" stop-color="#b93d17"/></linearGradient></defs><rect width="1600" height="900" fill="url(#g1)"/><path d="M0 660L130 640 210 560 330 552 390 640 620 660 900 650 1120 664 1210 590 1330 520 1450 530 1520 640 1600 650V900H0Z" fill="#2b0b06"/><path d="M0 760C300 700 600 750 900 730S1400 720 1600 760V900H0Z" fill="#120403"/></svg></div>
+  <div class="w l"><h2>誰も、説明してくれない。</h2><p>荒れ地。猿人の群れ。ある朝、黒い板が立っている。</p><p>字幕も語り手もない。怖がって、近づいて、触る。観ている私たちも、猿人と同じだけしか知らされない。</p></div></section>
+
+<section class="s"><div class="bg"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1600" height="900" fill="#4a1a12"/><rect width="1600" height="900" fill="url(#g1)" opacity=".45"/><g class="obj" transform="translate(1130 300) rotate(-28)"><path d="M-190-18C-214-46-250-28-240 0-256 26-218 48-190 20L170 14C196 44 236 30 226 2 240-28 200-46 172-14Z" fill="#f0e6d4"/><path d="M-150 6L130 4" stroke="#b9a88c" stroke-width="5"/></g></svg></div>
+  <div class="w l"><h2>骨が、武器になる。</h2><p>猿人が、骨で殴ることを覚える。勝って、叫んで、骨を空へ放り投げる。</p><p>回りながら昇っていく骨から、目を離さずに。</p></div></section>
+
+<section class="s"><div class="bg"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1600" height="900" fill="#1b1d22"/><g fill="#fff" id="stars"></g><path class="earth" d="M-100 900A1300 1300 0 0 1 1100 960Z" fill="#9fb4c6"/><g class="obj" transform="translate(1130 300) rotate(-28)"><path d="M-240-20H-150V-32H60V-20H150L226-8V8L150 20H60V32H-150V20H-240Z" fill="#e9ebec"/><path d="M-150-32V32M-60-32V32M60-32V32M150-20V20" stroke="#777d82" stroke-width="4"/><path d="M-40-32V-92H20V-32M-40 32V92H20V32" fill="#b9bec2"/><rect x="-214" y="-6" width="40" height="12" fill="#d3200f"/></g></svg></div>
+  <div class="w l"><h2>四百万年が、過ぎた。</h2><p>たった一度のカットで、骨は宇宙に浮かぶ機械に変わる。</p><p>飛ばされた時間のなかに、火も、文字も、戦争も、あなたの生まれた日も入っている。映画は、何ひとつ弁解しない。</p></div></section>
+
+<section class="s"><div class="bg" style="background:#38100c"></div><div class="eye" aria-hidden="true"></div>
+  <div class="w l hl"><h2>いちばん人間らしいのは、機械。</h2><p>木星へ向かう船で、乗員は淡々と食べ、淡々と報告する。</p></div>
+  <div class="w r hal"><p>不安を口にし、誇りを傷つけられ、怖いと訴えるのは、赤い目の人工知能HALのほうだ。</p></div></section>
+
+<section class="s"><div class="bg" style="background:#5c0f08"></div>
+  <div class="mid sing"><p>記憶をひとつずつ抜かれながら、</p><p>HALは、歌をうたう。</p><p>だんだん遅く、</p><p>だんだん低く。</p></div></section>
+
+<section class="s"><div class="bg" style="background:#8a1509"></div>
+  <div class="mid"><h2>もう、板は見えない。</h2><p>あなたが、その中にいるから。</p></div></section>
+
+<section class="room">
+  <div class="floor"><h2>気がつくと、<br>白い部屋にいる。</h2>
+    <div class="tx"><p>このあと何が起きるかは、書きません。書いても、たぶん伝わらない。公開から半世紀以上、観た人どうしの答えが一致したことのない場面です。</p>
+      <h3>退屈しても、大丈夫です</h3><p>船はゆっくり動き、会話は少なく、音楽だけが長く続きます。退屈は失敗ではなく、この映画が用意した入口です。待つことに慣れたころ、画面の広さが急に分かります。</p>
+      <h3>観るときの、三つの支度</h3><p>いちばん大きな画面で。できるだけ暗くして。スマートフォンは、別の部屋へ。</p>
+      <h3>人が月に立つ、前の年の映画です</h3><p>公開は1968年4月。アポロ11号の着陸は、翌年の7月でした。</p>
+      <p class="src">「四百万年」は、キューブリック自身がこのカットについて語った言葉によります（Wikipedia英語版「2001: A Space Odyssey」）。場面の絵は、このページのための創作です。</p></div></div>
+</section>
+</main>
+<aside class="room door" data-cta style="min-height:0">
+  <!-- Add the Rakuten link (a.r10.to) here once issued, then change the PR text to 「楽天・Amazon」 -->
+  <a class="go" href="https://www.amazon.co.jp/s?k=2001%E5%B9%B4%E5%AE%87%E5%AE%99%E3%81%AE%E6%97%85%20Blu-ray&amp;tag=kplab-22" target="_blank" rel="sponsored noopener"><span>触れてみる<br>Amazonで観る →</span><i></i></a>
+  <p class="pr">Blu-ray / DVD　※本リンクはAmazonアフィリエイトを含みます（PR）</p>
+</aside>
+<footer class="room" style="min-height:0"><a href="index.html">◂ 書架へ戻る</a>　／　K' Library</footer>
+<script>
+(function(){
+  var h='',s=11,r=function(){s=(s*16807)%2147483647;return s/2147483647};
+  for(var i=0;i<130;i++){var x=r()*1600,y=r()*900;if(y>400&&x<1040)continue;h+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="'+(r()*1.7+.4).toFixed(1)+'"/>'}
+  document.getElementById('stars').innerHTML=h;
+  // Slab height as a fraction of the viewport at each scene; the last value covers everything.
+  var slab=document.getElementById('slab'),busy=false;
+  function draw(){busy=false;
+    var H=innerHeight,W=innerWidth,m=W<=760,full=Math.max(W/400,H/900)*(m?1.9:1.08)*900/H,
+      K=m?[.34,.26,.3,.34,.46,1.5,full]:[.42,.34,.42,.5,.74,1.45,full],p=Math.min(6,Math.max(0,scrollY/H)),i=Math.min(5,Math.floor(p)),f=p-i;
+    f=f*f*(3-2*f);
+    var y=m&&p<1?(1-p)*.18*H:0;
+    slab.style.transform='translateY('+y+'px) scale('+(K[i]*Math.pow(K[i+1]/K[i],f))*H/900+')';
+  }
+  addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(draw)}},{passive:true});addEventListener('resize',draw);draw();
+})();
+</script>
+</body>
+</html>
